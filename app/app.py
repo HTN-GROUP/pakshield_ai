@@ -17,7 +17,7 @@ from preprocess import clean
 
 GITHUB_URL = "https://github.com/HTN-GROUP/pakshield_ai"
 
-st.set_page_config(page_title="PakShield AI", page_icon="🛡️", layout="centered")
+st.set_page_config(page_title="PakShield AI", page_icon=str(Path(__file__).with_name("favicon.png")), layout="wide")
 
 # Streamlit renamed use_container_width -> width="stretch"; support both.
 STRETCH = {"width": "stretch"} if "width" in inspect.signature(st.button).parameters else {"use_container_width": True}
@@ -32,7 +32,7 @@ html("""
 <style>
 #MainMenu, footer {visibility: hidden;}
 header[data-testid="stHeader"] {background: transparent;}
-.block-container {padding-top: 2rem; max-width: 780px;}
+.block-container {padding-top: 2rem; max-width: 1240px;}
 .hero {position: relative; overflow: hidden; padding: 34px 28px; border-radius: 24px; text-align: center;
   background: radial-gradient(circle at 15% 20%, rgba(34,211,238,0.35), transparent 45%),
               radial-gradient(circle at 85% 80%, rgba(16,185,129,0.40), transparent 45%),
@@ -58,7 +58,7 @@ div.stButton > button {border-radius: 12px; border: 1px solid #1F3350; backgroun
   font-size: 0.82rem; transition: all 0.15s;}
 div.stButton > button:hover {border-color: #22D3EE; color: #22D3EE; transform: translateY(-1px);}
 div.stButton > button[kind="primary"], button[data-testid="stBaseButton-primary"] {
-  background: linear-gradient(90deg, #10B981, #06B6D4); border: none; color: #04121F;
+  background: linear-gradient(90deg, #10B981, #34D399); border: none; color: #04121F;
   font-weight: 800; font-size: 1.05rem; padding: 0.7rem 1rem;}
 div.stButton > button[kind="primary"]:hover, button[data-testid="stBaseButton-primary"]:hover {
   color: #04121F; filter: brightness(1.1); transform: translateY(-1px);}
@@ -66,7 +66,7 @@ div.stButton > button[kind="primary"]:hover, button[data-testid="stBaseButton-pr
 .result.scam {background: linear-gradient(135deg, rgba(244,63,94,0.18), rgba(244,63,94,0.05)); border: 1px solid #F43F5E;}
 .result.safe {background: linear-gradient(135deg, rgba(16,185,129,0.18), rgba(16,185,129,0.05)); border: 1px solid #10B981;}
 .gauge {width: 112px; height: 112px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;}
-.gauge-in {width: 86px; height: 86px; border-radius: 50%; background: #0B1220; display: flex;
+.gauge-in {width: 86px; height: 86px; border-radius: 50%; background: #04141A; display: flex;
   align-items: center; justify-content: center; font-weight: 800; font-size: 1.45rem; color: #fff;}
 .result h2 {margin: 0; font-size: 1.9rem; font-weight: 800;}
 .result.scam h2 {color: #FB7185;}
@@ -79,18 +79,25 @@ div.stButton > button[kind="primary"]:hover, button[data-testid="stBaseButton-pr
   background: rgba(245,158,11,0.12); border: 1px solid #F59E0B; color: #FCD34D; font-size: 0.85rem;}
 .privacy {text-align: center; color: #64748B; font-size: 0.8rem; margin-top: 22px;}
 .footer {text-align: center; color: #64748B; font-size: 0.8rem; margin-top: 30px;}
-.st-key-chat_fab {position: fixed !important; right: 22px; bottom: 22px; z-index: 1002; width: 64px !important;}
-.st-key-chat_fab div.stButton > button {width: 64px; height: 64px; border-radius: 50% !important; padding: 0 !important; font-size: 1.7rem !important;
-  border: none !important; background: linear-gradient(135deg, #10B981, #06B6D4) !important; color: #04121F !important;
-  box-shadow: 0 8px 26px rgba(0,0,0,0.5);}
-.st-key-chat_fab div.stButton > button:hover {transform: scale(1.07); filter: brightness(1.1);}
-.st-key-chat_panel {position: fixed !important; right: 22px; bottom: 100px; z-index: 1001; width: 400px !important;
-  max-width: calc(100vw - 44px); background: #0F1A2E; border: 1px solid #1F3350; border-radius: 20px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.6); padding: 0 14px 14px 14px; gap: 0.6rem !important;}
-.chat-head {margin: 0 -14px; padding: 14px 18px; border-radius: 20px 20px 0 0; color: #fff; font-weight: 800; font-size: 1.05rem;
-  background: linear-gradient(90deg, #0F766E, #1D4ED8);}
-.chat-head small {display: block; font-weight: 500; opacity: 0.85; font-size: 0.78rem;}
-.st-key-chat_panel div.stButton > button {font-size: 0.74rem; padding: 0.25rem 0.3rem;}
+.st-key-chat_panel {background: #0A2127; border: 1px solid #17453F; border-radius: 20px; padding: 0 14px 14px;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.45); gap: 0.6rem !important;}
+.chat-head {margin: 0 -14px; padding: 16px 18px; border-radius: 20px 20px 0 0; color: #fff; font-weight: 800; font-size: 1.1rem;
+  background: linear-gradient(90deg, #064E45, #0B3B39);}
+.chat-head small {display: block; font-weight: 500; opacity: 0.85; font-size: 0.8rem;}
+.st-key-chat_panel div.stButton > button {font-size: 0.76rem; padding: 0.3rem;}
+@media (min-width: 900px) {div[data-testid="stColumn"]:has(.st-key-chat_panel) {position: sticky; top: 3.5rem; align-self: flex-start;}}
+.stApp {background: radial-gradient(ellipse at 45% 0%, #0B3A38 0%, #04141A 62%) fixed;}
+header[data-testid="stHeader"] {background: #04141A !important;}
+section[data-testid="stSidebar"] {background: #06191E; border-right: 1px solid #123A35;}
+div[data-testid="stColumn"]:has(.st-key-chat_panel) {top: 4.5rem !important;}
+.hero {background: #061D21 !important; border-color: #17453F !important;}
+.hero::after {content: ""; position: absolute; left: 50%; top: 50%; width: 460px; height: 460px; margin: -230px 0 0 -230px; border-radius: 50%;
+  background: radial-gradient(#2DF5C0 1.3px, transparent 1.8px) 0 0 / 11px 11px; pointer-events: none; opacity: 0.55;
+  -webkit-mask: radial-gradient(circle, transparent 34%, #000 52%, transparent 71%); mask: radial-gradient(circle, transparent 34%, #000 52%, transparent 71%);
+  animation: orb 40s linear infinite;}
+@keyframes orb {to {transform: rotate(360deg);}}
+.hero > * {position: relative; z-index: 1;}
+.hero .shield {display: inline-block; font-size: 1.1rem !important; font-weight: 800; color: #031A16; background: #10B981; border-radius: 12px; padding: 10px 12px;}
 </style>
 """)
 
@@ -118,10 +125,10 @@ def scam_probability(text):
 
 
 EXAMPLES = {
-    "🇵🇰 Roman Urdu scam": "Aap ka Easypaisa account block ho jayega, link click karein http://bit.ly/4821",
-    "🎁 Prize scam": "Congratulations! You won 50,000 rupees. Claim your prize now: http://claim-now.net/123",
-    "💬 Normal chat": "Assalam o alaikum, kal shaam ko milte hain",
-    "🔐 Real OTP": "Aap ka OTP 4821 hai. Ye code kisi ko share na karein.",
+    "Roman Urdu scam": "Aap ka Easypaisa account block ho jayega, link click karein http://bit.ly/4821",
+    "Prize scam": "Congratulations! You won 50,000 rupees. Claim your prize now: http://claim-now.net/123",
+    "Normal chat": "Assalam o alaikum, kal shaam ko milte hain",
+    "Real OTP": "Aap ka OTP 4821 hai. Ye code kisi ko share na karein.",
 }
 
 if "msg" not in st.session_state:
@@ -133,7 +140,7 @@ def set_msg(text):
 
 
 with st.sidebar:
-    st.markdown("### 🛡️ PakShield AI")
+    st.markdown("### PakShield AI")
     st.write("Checks if an SMS or WhatsApp message is a **scam**, in **English** and **Roman Urdu**.")
     st.markdown("**Model:** " + params["model_type"].upper() + " (character-level, PyTorch)")
     if metrics:
@@ -147,7 +154,7 @@ with st.sidebar:
 
 html("""
 <div class="hero">
-<div class="shield">🛡️</div>
+<div class="shield">PS</div>
 <h1>PakShield AI</h1>
 <p>Instantly check if a message is a scam</p>
 <div class="pills"><span class="pill">English</span><span class="pill">Roman Urdu</span><span class="pill">PyTorch</span><span class="pill">AI chat assistant</span></div>
@@ -163,7 +170,8 @@ if metrics:
     </div>
     """)
 
-tab_check, tab_model = st.tabs(["🔍 Detector", "📊 Model & results"])
+main_col, chat_col = st.columns([1.7, 1], gap="large")
+tab_check, tab_model = main_col.tabs(["Detector", "Model & results"])
 
 # ============================================================== Detector tab
 with tab_check:
@@ -172,11 +180,11 @@ with tab_check:
                  placeholder="Aap ka Easypaisa account block ho jayega, link click karein")
 
     html('<div class="label">Or try an example</div>')
-    cols = st.columns(len(EXAMPLES))
-    for col, (label, text) in zip(cols, EXAMPLES.items()):
-        col.button(label, on_click=set_msg, args=(text,), key=f"ex_{label}", **STRETCH)
+    cols = st.columns(2)
+    for i, (label, text) in enumerate(EXAMPLES.items()):
+        cols[i % 2].button(label, on_click=set_msg, args=(text,), key=f"ex_{label}", **STRETCH)
 
-    check = st.button("🔍  Check", type="primary", key="check_btn", **STRETCH)
+    check = st.button("Check", type="primary", key="check_btn", **STRETCH)
 
     if check:
         message = st.session_state.msg
@@ -210,7 +218,7 @@ with tab_check:
                 html('<div class="flags-title">Warning signs spotted (simple keyword check, separate from the AI model)</div>')
                 html("".join(f'<span class="flag">{SIGNAL_TEXT["en"][k]}</span>' for k in found))
 
-    html('<div class="privacy">🔒 This app does not save or store the message you paste.</div>')
+    html('<div class="privacy">This app does not save or store the message you paste.</div>')
 
 # ============================================================== Model tab
 with tab_model:
@@ -250,38 +258,27 @@ if "chat" not in st.session_state:
     st.session_state.chat = [{"role": "assistant", "content":
                               "Assalam o alaikum! 👋 Paste a suspicious SMS or WhatsApp message (English or Roman Urdu) and I'll check it, "
                               "or ask me a safety question."}]
-if "chat_open" not in st.session_state:
-    st.session_state.chat_open = False
-
-
-def toggle_chat():
-    st.session_state.chat_open = not st.session_state.chat_open
-
-
 def queue_prompt(text):
     st.session_state.pending = text
 
 
-with st.container(key="chat_fab"):
-    st.button("✕" if st.session_state.chat_open else "💬", on_click=toggle_chat, key="chat_toggle")
-
-if st.session_state.chat_open:
+with chat_col:
     with st.container(key="chat_panel"):
-        html('<div class="chat-head">🛡️ PakShield Assistant<small>Check a message or ask a safety question · English and Roman Urdu</small></div>')
-        quick = {"🆘 Shared OTP": "I shared my OTP with someone, what now?",
-                 "📣 Report": "How do I report a scam?",
-                 "🕵️ Spot scams": "How can I identify a scam?"}
-        qcols = st.columns(len(quick))
-        for col, (label, text) in zip(qcols, quick.items()):
-            col.button(label, on_click=queue_prompt, args=(text,), key=f"q_{label}", **STRETCH)
-        box = st.container(height=330, border=False)
+        html('<div class="chat-head">PakShield Assistant<small>Check a message or ask a safety question · English and Roman Urdu</small></div>')
+        quick = {"I shared my OTP": "I shared my OTP with someone, what now?",
+                 "How do I report a scam?": "How do I report a scam?",
+                 "How can I spot a scam?": "How can I identify a scam?"}
+        
+        for label, text in quick.items():
+            st.button(label, on_click=queue_prompt, args=(text,), key=f"q_{label}", **STRETCH)
+        box = st.container(height=300, border=False)
         prompt = st.chat_input("Paste a message or ask a question…", key="chat_box") or st.session_state.pop("pending", None)
         if prompt:
             st.session_state.chat.append({"role": "user", "content": prompt})
             st.session_state.chat.append({"role": "assistant", "content": st.session_state.bot.reply(prompt)})
         with box:
-            for m in st.session_state.chat[-2:] if len(st.session_state.chat) > 1 else st.session_state.chat:
-                with st.chat_message(m["role"], avatar="🛡️" if m["role"] == "assistant" else "🧑"):
+            for m in st.session_state.chat:
+                with st.chat_message(m["role"], avatar=str(Path(__file__).with_name("favicon.png")) if m["role"] == "assistant" else ":material/person:"):
                     st.markdown(m["content"])
         st.caption("Rules + our PyTorch model. Messages are not stored. It can make mistakes.")
 

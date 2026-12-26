@@ -39,7 +39,6 @@ CHAT = [
     ("Assalam o alaikum, kal shaam ko milte hain", "SAFE"),
 ]
 at = AppTest.from_file(APP, default_timeout=90).run()
-at.button(key="chat_toggle").click().run()
 for text, expect in CHAT:
     at.chat_input[0].set_value(text).run()
     assert not at.exception, at.exception
