@@ -1,15 +1,23 @@
+"""Optuna hyper-parameter search, every trial logged to MLflow (one parent run + one child run per trial).
+
+Defaults: 30 trials, 6 epochs each, stop after 2 hours.
+Quick smoke test:  set N_TRIALS=2 and EPOCHS=1 as environment variables.
+"""
 import json
-import optuna
+import os
+
 import mlflow
+import optuna
 import torch
 from torch.utils.data import DataLoader
-from dataset import SMSDataset, get_vocab, get_class_weights
+
+from dataset import SMSDataset, get_class_weights, get_vocab
 from models import build_model
 from train import train_model
 
-N_TRIALS = 25
-EPOCHS = 8
-TIMEOUT_SEC = 40 * 60
+N_TRIALS = int(os.environ.get("N_TRIALS", 30))
+EPOCHS = int(os.environ.get("EPOCHS", 6))
+TIMEOUT_SEC = int(os.environ.get("TIMEOUT_SEC", 2 * 60 * 60))
 
 torch.manual_seed(42)
 mlflow.set_tracking_uri("sqlite:///mlflow.db")
@@ -19,6 +27,7 @@ vocab = get_vocab()
 train_ds = SMSDataset("data/processed/train.csv", vocab)
 val_ds = SMSDataset("data/processed/val.csv", vocab)
 cw = get_class_weights()
+
 
 def objective(trial):
     params = dict(
@@ -49,6 +58,7 @@ def objective(trial):
         mlflow.log_metric("best_val_f1", best_f1)
     return best_f1
 
+
 if __name__ == "__main__":
     with mlflow.start_run(run_name="optuna_study"):
         study = optuna.create_study(direction="maximize")
@@ -58,5 +68,6 @@ if __name__ == "__main__":
         mlflow.log_metric("n_trials_completed", len(study.trials))
         with open("artifacts/best_params.json", "w") as f:
             json.dump(study.best_params, f, indent=2)
-        print("\nBEST VAL F1:", study.best_value)
+        print("\nTRIALS COMPLETED:", len(study.trials))
+        print("BEST VAL F1:", study.best_value)
         print("BEST PARAMS:", study.best_params)

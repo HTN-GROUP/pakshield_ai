@@ -19,12 +19,12 @@ def evaluate(model, loader, loss_fn):
                    precision=p, recall=r, f1=f1)
     return metrics, preds, labels
 
-def train_model(model, train_dl, val_dl, lr, epochs, class_weights=None, on_epoch=None):
+def train_model(model, train_dl, val_dl, lr, epochs, class_weights=None, on_epoch=None, patience=5):
     model.to(device)
     w = class_weights.to(device) if class_weights is not None else None
     loss_fn = nn.CrossEntropyLoss(weight=w)
     opt = torch.optim.Adam(model.parameters(), lr=lr)
-    history, best_f1, best_state = [], -1.0, None
+    history, best_f1, best_state, bad_epochs = [], -1.0, None, 0
 
     for ep in range(epochs):
         model.train()
@@ -45,6 +45,12 @@ def train_model(model, train_dl, val_dl, lr, epochs, class_weights=None, on_epoc
         if val_m["f1"] > best_f1:
             best_f1 = val_m["f1"]
             best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
+            bad_epochs = 0
+        else:
+            bad_epochs += 1
+            if patience and bad_epochs >= patience:   # early stopping against overfitting
+                print(f"Early stopping at epoch {ep}: no validation-F1 improvement for {patience} epochs")
+                break
 
     model.load_state_dict(best_state)
     return model, history, best_f1
