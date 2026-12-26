@@ -6,8 +6,7 @@ which warning signs it noticed, and what to do next. A built-in **chat assistant
 
 Course project: *Programming for AI, Project 3: PyTorch + MLflow* (PyTorch model, Optuna tuning, MLflow tracking, web app).
 
-**Live demo:** https://huggingface.co/spaces/YOUR-USERNAME/pakshield-ai  <!-- replace YOUR-USERNAME after deploying -->
-
+**Live demo:** https://pakshieldai.streamlit.app/
 ## What it does
 
 | Part | Description |
